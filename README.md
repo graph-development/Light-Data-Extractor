@@ -6,7 +6,7 @@
 
 **Lights that take their color and brightness from your footage.** A flickering window, a TV screen, or a fire in your shot can light your 3D scene with the same color, frame by frame.
 
-Free and open source, for **Blender** and **After Effects**. Made by Graph Team.
+Free and open source, for **Blender** and **After Effects**. Made by Graph Dev.
 
 <p align="center">
   <a href="https://github.com/graph-development/Light-Data-Extractor/releases/latest"><b>⬇ Download the latest release</b></a>
@@ -102,9 +102,9 @@ https://graph-development.github.io/blender-addon-updates/index.json
 **Light Data Extractor is free, and always will be.** If you paid for it, you didn't need to: the official version is [free here](https://github.com/graph-development/Light-Data-Extractor/releases/latest).
 
 - **Please don't resell it**, and don't repackage or rebuild it as a paid add-on or product. Share this page instead.
-- **Don't use our name or logo** on other versions, or suggest that Graph Team made or supports them.
+- **Don't use our name or logo** on other versions, or suggest that Graph Dev made or supports them.
 - **Your work is yours.** Use Light Data Extractor for any project, including paid client work.
 
 ## License
 
-Copyright (C) 2026 Graph Team. Light Data Extractor is licensed under the [GNU General Public License v2.0 or later](LICENSE). This covers the After Effects panel and both Blender add-ons. Anyone who shares or sells a version must keep it under the GPL and provide the source code. The no-resale line above is a request from us and does not change the license. See [NOTICE.txt](NOTICE.txt).
+Copyright (C) 2026 Graph Dev. Light Data Extractor is licensed under the [GNU General Public License v2.0 or later](LICENSE). This covers the After Effects panel and both Blender add-ons. Anyone who shares or sells a version must keep it under the GPL and provide the source code. The no-resale line above is a request from us and does not change the license. See [NOTICE.txt](NOTICE.txt).
