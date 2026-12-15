@@ -1,7 +1,7 @@
 # ======================================================================
 # Light Data Extractor for Blender
 # Lights that take their color and brightness from your footage.
-# Graph Team - graph.support@gmail.com
+# Bug reports and help: https://github.com/graph-development/Light-Data-Extractor/issues
 # ======================================================================
 
 import bpy

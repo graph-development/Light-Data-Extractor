@@ -3,7 +3,7 @@
     Light Data Extractor
     Version : 1.0
     Author  : Graph Team
-    Contact : graph.support@gmail.com
+    Support : https://github.com/graph-development/Light-Data-Extractor/issues
     Install : Place in Scripts/ScriptUI Panels/
     License : GPL-2.0-or-later
 
@@ -1560,8 +1560,8 @@
             var title = aboutWin.add("statictext", undefined, scriptName + " v" + scriptVersion);
             title.graphics.font = ScriptUI.newFont("Tahoma", "Bold", 15);
             aboutWin.add("statictext", undefined, "Created by Graph Team");
-            var emailText = aboutWin.add("edittext", undefined, "graph.support@gmail.com", {readonly: true});
-            emailText.characters = 25;
+            var emailText = aboutWin.add("edittext", undefined, "https://github.com/graph-development/Light-Data-Extractor/issues", {readonly: true});
+            emailText.characters = 62;
             var btnClose = aboutWin.add("button", undefined, "Close");
             btnClose.onClick = function() { aboutWin.close(); };
             aboutWin.center();
