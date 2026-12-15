@@ -8,6 +8,11 @@ import bpy
 from bpy.types import Panel
 
 from . import core
+# <gt_updates>
+from . import gt_updates
+# </gt_updates>
+
+ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues"
 
 
 class _LDEBPanel:
@@ -36,6 +41,10 @@ class LDEB_PT_main(_LDEBPanel, Panel):
         settings = scene.ldeb
         has_plate = core.find_role(scene, core.PLATE_ROLE) is not None
         samples = core.get_samples(scene)
+
+        # <gt_updates>
+        gt_updates.draw_notice(layout)
+        # </gt_updates>
 
         # 1 Footage
         box = layout.box()
@@ -122,6 +131,8 @@ class LDEB_PT_main(_LDEBPanel, Panel):
         elif samples:
             box.label(text="Lights are baked.", icon='CHECKMARK')
 
+        layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
+
 
 class LDEB_PT_advanced(_LDEBPanel, Panel):
     bl_label = "Advanced"
@@ -139,6 +150,17 @@ class LDEB_PT_advanced(_LDEBPanel, Panel):
 
 
 classes = (LDEB_PT_main, LDEB_PT_advanced)
+
+# <gt_updates>
+class LDEB_Preferences(bpy.types.AddonPreferences):
+    bl_idname = __package__
+
+    def draw(self, _context):
+        gt_updates.draw_preferences(self.layout)
+
+
+classes += (LDEB_Preferences,)
+# </gt_updates>
 
 
 def register():

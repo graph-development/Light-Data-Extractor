@@ -43,8 +43,8 @@ Go to the [latest release](https://github.com/graph-development/Light-Data-Extra
 
 | File | What it is |
 |---|---|
-| `Light-Data-Extractor-for-Blender-1.0.0.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
-| `Light-Data-Extractor-for-After-Effects-v1.0.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
+| `Light-Data-Extractor-for-Blender-1.0.1.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
+| `Light-Data-Extractor-for-After-Effects-v1.0.1.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
 | `…-User-Guide.pdf` | Each product's user guide |
 
 > **Note:** GitHub also adds "Source code (zip)" and "Source code (tar.gz)" to every release. Those won't install. Download the files listed above.
@@ -81,7 +81,9 @@ Questions or problems? [Open an issue](https://github.com/graph-development/Ligh
 
 ## Get updates
 
-**In Blender:** add this link once, and Blender can tell you when there's a new version of Light Data Extractor for Blender.
+**Automatically:** from version 1.0.1, Light Data Extractor for Blender checks for a new version once a day and shows a popup when there is one. It only checks when **Allow Online Access** is on in Blender's **Preferences › System**, and it sends nothing about you. Turn it off in the add-on's preferences.
+
+**With Blender's own updater:** add this link once, and Blender can tell you when there's a new version of Light Data Extractor for Blender.
 
 ```
 https://graph-development.github.io/blender-addon-updates/index.json

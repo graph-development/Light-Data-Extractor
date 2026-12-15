@@ -1,6 +1,7 @@
 # ======================================================================
 # Light Data Extractor for Blender
 # Lights that take their color and brightness from your footage.
+# Graph Team
 # Bug reports and help: https://github.com/graph-development/Light-Data-Extractor/issues
 # ======================================================================
 
@@ -8,6 +9,9 @@ import bpy
 from bpy.app.handlers import persistent
 
 from . import core, operators, props, ui
+# <gt_updates> The build removes these blocks for extensions.blender.org, which updates add-ons itself.
+from . import gt_updates
+# </gt_updates>
 
 
 @persistent
@@ -53,9 +57,15 @@ def register():
     ui.register()
     for name, func in _HANDLERS:
         getattr(bpy.app.handlers, name).append(func)
+    # <gt_updates>
+    gt_updates.register(__package__)
+    # </gt_updates>
 
 
 def unregister():
+    # <gt_updates>
+    gt_updates.unregister()
+    # </gt_updates>
     for handlers, func in ((getattr(bpy.app.handlers, name), func) for name, func in _HANDLERS):
         if func in handlers:
             handlers.remove(func)

@@ -1,8 +1,8 @@
 # ======================================================================
 # LDE Bridge — brings Light Data Extractor exports from After Effects into Blender
-# Version : 1.0.0
+# Version : 1.0.1
 # Author  : Graph Team
-# Support : https://github.com/graph-development/Light-Data-Extractor/issues
+# Bug reports and help: https://github.com/graph-development/Light-Data-Extractor/issues
 # ======================================================================
 
 import json
@@ -22,6 +22,8 @@ from bpy.types import (
     PropertyGroup,
 )
 from bpy_extras.io_utils import ImportHelper
+
+ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues"
 
 
 # ======================================================================
@@ -731,6 +733,8 @@ class LDE_PT_MainPanel(Panel):
         col_opts.prop(settings, "create_comp_guide")
         col_opts.prop(settings, "update_existing")
         col_opts.prop(settings, "colors_are_srgb")
+
+        layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
 
 
 class LDE_PT_AdvancedPanel(Panel):

@@ -1,9 +1,9 @@
 /*
     ======================================================================
     Light Data Extractor
-    Version : 1.0
+    Version : 1.0.1
     Author  : Graph Team
-    Support : https://github.com/graph-development/Light-Data-Extractor/issues
+    Help    : https://github.com/graph-development/Light-Data-Extractor/issues
     Install : Place in Scripts/ScriptUI Panels/
     License : GPL-2.0-or-later
 
@@ -18,7 +18,19 @@
 (function(thisObj) {
 
     var scriptName = "Light Data Extractor";
-    var scriptVersion = "1.0";
+    var scriptVersion = "1.0.1";
+    var ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues";
+
+    // Opens the GitHub Issues page. callSystem needs "Allow Scripts to Write Files and
+    // Access Network", so if it fails the address is shown instead.
+    function openIssuesPage() {
+        try {
+            if ($.os.indexOf("Windows") !== -1) system.callSystem('cmd.exe /c start "" "' + ISSUES_URL + '"');
+            else system.callSystem('open "' + ISSUES_URL + '"');
+        } catch (e) {
+            alert("Couldn't open your browser. Visit this page to report a bug or get help:\n\n" + ISSUES_URL, scriptName);
+        }
+    }
 
     var BAKED_POS_TAG = ";LDE_BAKED_POS";
     var _rigIdCounter = 0;
@@ -1560,8 +1572,9 @@
             var title = aboutWin.add("statictext", undefined, scriptName + " v" + scriptVersion);
             title.graphics.font = ScriptUI.newFont("Tahoma", "Bold", 15);
             aboutWin.add("statictext", undefined, "Created by Graph Team");
-            var emailText = aboutWin.add("edittext", undefined, "https://github.com/graph-development/Light-Data-Extractor/issues", {readonly: true});
-            emailText.characters = 62;
+            var btnHelp = aboutWin.add("button", undefined, "Report a Bug / Get Help");
+            btnHelp.helpTip = ISSUES_URL;
+            btnHelp.onClick = openIssuesPage;
             var btnClose = aboutWin.add("button", undefined, "Close");
             btnClose.onClick = function() { aboutWin.close(); };
             aboutWin.center();
