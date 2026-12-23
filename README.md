@@ -23,9 +23,16 @@ The two Blender add-ons can be installed side by side. Light Data Extractor for 
 
 ## How it works
 
-1. **Place a sample square** over a light source in your footage: a window, a screen, a fire.
-2. **It reads the color** and brightness inside the square on every frame.
+1. **Place a green square** over a light source in your footage: a window, a screen, a fire.
+2. **It reads the color** and brightness inside the square, on every frame.
 3. **Your lights follow**, with matching color and brightness.
+
+## Learn how to use it
+
+Step-by-step user guides with pictures, from installing to your first light:
+
+- **[User guide for Blender](docs/User%20Guide%20-%20Blender.pdf)**
+- **[User guide for After Effects](docs/User%20Guide%20-%20After%20Effects.pdf)**
 
 ## Features
 
@@ -33,7 +40,7 @@ The two Blender add-ons can be installed side by side. Light Data Extractor for 
 - Live lights while you work, or bake them to keyframes
 - **Smooth** to reduce flicker, **Offset** to react earlier or later
 - Black and white points to control when lights turn on
-- Animate a sample square to follow something moving in the shot
+- Animate a square to follow something moving in the shot
 - **In Blender:** movies, image sequences, and stills, on a plane with a camera that frames it exactly
 - **From After Effects to Blender:** lights, footage on a plane with the same cut and timing, and a matching camera
 
@@ -43,8 +50,8 @@ Go to the [latest release](https://github.com/graph-development/Light-Data-Extra
 
 | File | What it is |
 |---|---|
-| `Light-Data-Extractor-for-Blender-1.0.1.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
-| `Light-Data-Extractor-for-After-Effects-v1.0.1.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
+| `Light-Data-Extractor-for-Blender-1.0.2.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
+| `Light-Data-Extractor-for-After-Effects-v1.0.2.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
 | `…-User-Guide.pdf` | Each product's user guide |
 
 > **Note:** GitHub also adds "Source code (zip)" and "Source code (tar.gz)" to every release. Those won't install. Download the files listed above.

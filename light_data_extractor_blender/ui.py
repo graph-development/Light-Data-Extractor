@@ -62,6 +62,9 @@ class LDEB_PT_main(_LDEBPanel, Panel):
                 col.prop(settings, "start_frame")
                 col.prop(settings, "skip_frames")
             box.operator("ldeb.load_footage", text="Change Footage", icon='FILEBROWSER')
+            if core.needs_reading(scene):
+                box.label(text="The colors need an update.", icon='ERROR')
+                box.operator("ldeb.rebuild_cache", icon='FILE_REFRESH')
 
         # 2 Lights
         box = layout.box()
@@ -87,7 +90,7 @@ class LDEB_PT_main(_LDEBPanel, Panel):
                                       depress=(sample == active))
                     op.name = sample.name
                     row.operator("ldeb.remove_light", text="", icon='X').name = sample.name
-                box.label(text="Move a square over the footage to sample there.", icon='INFO')
+                box.label(text="Put each square on a light.", icon='INFO')
 
         # 3 Adjust
         box = layout.box()

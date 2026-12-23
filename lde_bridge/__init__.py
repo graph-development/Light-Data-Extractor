@@ -1,6 +1,6 @@
 # ======================================================================
 # LDE Bridge — brings Light Data Extractor exports from After Effects into Blender
-# Version : 1.0.1
+# Version : 1.0.2
 # Author  : Graph Dev
 # Bug reports and help: https://github.com/graph-development/Light-Data-Extractor/issues
 # ======================================================================

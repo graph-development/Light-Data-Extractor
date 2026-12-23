@@ -1,7 +1,7 @@
 /*
     ======================================================================
     Light Data Extractor
-    Version : 1.0.1
+    Version : 1.0.2
     Author  : Graph Dev
     Help    : https://github.com/graph-development/Light-Data-Extractor/issues
     Install : Place in Scripts/ScriptUI Panels/
@@ -18,7 +18,7 @@
 (function(thisObj) {
 
     var scriptName = "Light Data Extractor";
-    var scriptVersion = "1.0.1";
+    var scriptVersion = "1.0.2";
     var ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues";
 
     // Opens the GitHub Issues page. callSystem needs "Allow Scripts to Write Files and

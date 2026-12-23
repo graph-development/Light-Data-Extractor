@@ -49,19 +49,19 @@ def _live_preview_changed(self, context):
 class LDEB_LightSettings(PropertyGroup):
     brightness: FloatProperty(
         name="Brightness", description="Light level when the sampled footage is fully bright, as a percentage of Power",
-        default=150.0, min=0.0, soft_max=500.0, subtype='PERCENTAGE', update=_rig_changed)
+        default=150.0, min=0.0, soft_max=500.0, subtype='PERCENTAGE', precision=0, update=_rig_changed)
     saturation: FloatProperty(
         name="Saturation", description="Makes the light color more or less colorful than the footage",
-        default=100.0, min=0.0, soft_max=300.0, subtype='PERCENTAGE', update=_rig_changed)
+        default=100.0, min=0.0, soft_max=300.0, subtype='PERCENTAGE', precision=0, update=_rig_changed)
     distance: FloatProperty(
         name="Distance From Footage", description="How far the light sits in front of the footage, toward the camera",
         default=2.5, min=0.0, soft_max=50.0, subtype='DISTANCE', unit='LENGTH', update=_distance_changed)
     sample_width: FloatProperty(
         name="Sample Width", description="Width of the footage area to average, in footage pixels",
-        default=50.0, min=1.0, soft_max=2000.0, update=_size_changed)
+        default=50.0, min=1.0, soft_max=2000.0, precision=0, update=_size_changed)
     sample_height: FloatProperty(
         name="Sample Height", description="Height of the footage area to average, in footage pixels",
-        default=50.0, min=1.0, soft_max=2000.0, update=_size_changed)
+        default=50.0, min=1.0, soft_max=2000.0, precision=0, update=_size_changed)
     smooth: IntProperty(
         name="Smooth", description="Averages the color over this many frames before and after, to reduce flicker",
         default=0, min=0, max=30, update=_rig_changed)
@@ -70,10 +70,10 @@ class LDEB_LightSettings(PropertyGroup):
         default=0, min=-200, max=200, update=_rig_changed)
     black_point: FloatProperty(
         name="Black Point", description="Footage at or below this brightness turns the light off",
-        default=0.0, min=0.0, max=100.0, subtype='PERCENTAGE', update=_rig_changed)
+        default=0.0, min=0.0, max=100.0, subtype='PERCENTAGE', precision=0, update=_rig_changed)
     white_point: FloatProperty(
         name="White Point", description="Footage at or above this brightness gives the full light level",
-        default=100.0, min=0.0, max=100.0, subtype='PERCENTAGE', update=_rig_changed)
+        default=100.0, min=0.0, max=100.0, subtype='PERCENTAGE', precision=0, update=_rig_changed)
 
 
 class LDEB_SceneSettings(PropertyGroup):

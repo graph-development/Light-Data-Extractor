@@ -41,6 +41,9 @@ def _view_through_camera(context):
                 if space.type == 'VIEW_3D' and space.region_3d is not None:
                     space.region_3d.view_perspective = 'CAMERA'
                     space.shading.type = 'MATERIAL'
+                    space.shading.use_scene_lights = True  # without it, Material Preview ignores the lights
+                    space.shading.studiolight_intensity = 0.15  # dim Blender's own preview light, so yours are clear
+                    space.shading.wireframe_color_type = 'OBJECT'  # shows the sample squares in green
 
 
 class LDEB_OT_load_footage(Operator, ImportHelper):
@@ -239,6 +242,9 @@ class LDEB_OT_rebuild_cache(Operator):
             self.report({'ERROR'}, f"Couldn't read the footage: {exc}")
             return {'CANCELLED'}
         finish()
+        settings = context.scene.ldeb
+        if core.get_samples(context.scene) and not settings.live_preview:
+            settings.needs_bake = True
         core.apply_preview(context.scene)
         self.report({'INFO'}, "Footage read again.")
         return {'FINISHED'}

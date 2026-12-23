@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "lde_bridge"
-version = "1.0.1"
+version = "1.0.2"
 name = "LDE Bridge"
 tagline = "Bring Light Data Extractor lights from After Effects to Blender"
 maintainer = "Graph Dev"

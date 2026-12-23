@@ -421,6 +421,8 @@ def cache_folder():
 def cache_key(path, width):
     stat = os.stat(path)
     raw = f"{os.path.abspath(path)}|{stat.st_size}|{int(stat.st_mtime)}|{width}"
+    if os.path.splitext(path)[1].lower() not in IMAGE_EXTENSIONS:
+        raw += "|2"  # movies read before 1.0.2 only had the middle of the picture
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -447,16 +449,16 @@ def render_movie_frames(path, info, width, height, out_dir):
         fps = info["fps"] or 24.0
         proxy.render.fps = max(1, int(round(fps)))
         proxy.render.fps_base = proxy.render.fps / fps
+        proxy.render.resolution_x, proxy.render.resolution_y = width, height  # before the strip, see below
+        proxy.render.resolution_percentage = 100
         editor = proxy.sequence_editor_create()
         strips = editor.strips if hasattr(editor, "strips") else editor.sequences
-        strip = strips.new_movie("footage", path, 1, 1)
+        # STRETCH fits the movie to the size set above. Without it, only its middle would be read.
+        strip = strips.new_movie("footage", path, 1, 1, fit_method='STRETCH')
         count = strip.frame_final_duration
         proxy.frame_start = 1
         proxy.frame_end = count
         render = proxy.render
-        render.resolution_x = width
-        render.resolution_y = height
-        render.resolution_percentage = 100
         render.use_sequencer = True
         render.use_compositing = False
         fmt = render.image_settings
@@ -566,6 +568,15 @@ def cache_is_current(scene):
         return os.path.basename(settings.cache_file) == cache_key(path, width) + ".npy"
     except OSError:
         return False
+
+
+def needs_reading(scene):
+    """
+    True when lights still use colors from an older reading of the footage.
+    """
+    settings = scene.ldeb
+    return (bool(settings.cache_file) and os.path.isfile(bpy.path.abspath(settings.footage_path))
+            and not cache_is_current(scene))
 
 
 def footage_is_srgb(scene):
