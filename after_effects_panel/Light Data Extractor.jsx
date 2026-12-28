@@ -1,7 +1,7 @@
 /*
     ======================================================================
     Light Data Extractor
-    Version : 1.0.2
+    Version : 1.0.3
     Author  : Graph Dev
     Help    : https://github.com/graph-development/Light-Data-Extractor/issues
     Install : Place in Scripts/ScriptUI Panels/
@@ -18,7 +18,7 @@
 (function(thisObj) {
 
     var scriptName = "Light Data Extractor";
-    var scriptVersion = "1.0.2";
+    var scriptVersion = "1.0.3";
     var ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues";
 
     // Opens the GitHub Issues page. callSystem needs "Allow Scripts to Write Files and
@@ -29,6 +29,18 @@
             else system.callSystem('open "' + ISSUES_URL + '"');
         } catch (e) {
             alert("Couldn't open your browser. Visit this page to report a bug or get help:\n\n" + ISSUES_URL, scriptName);
+        }
+    }
+
+    var GUIDE_URL = "https://github.com/graph-development/Light-Data-Extractor/blob/main/docs/User%20Guide%20-%20After%20Effects.pdf";
+
+    // Opens the user guide, the same way as the Issues page.
+    function openGuidePage() {
+        try {
+            if ($.os.indexOf("Windows") !== -1) system.callSystem('cmd.exe /c start "" "' + GUIDE_URL + '"');
+            else system.callSystem('open "' + GUIDE_URL + '"');
+        } catch (e) {
+            alert("Couldn't open your browser. Visit this page to read the user guide:\n\n" + GUIDE_URL, scriptName);
         }
     }
 
@@ -1572,6 +1584,9 @@
             var title = aboutWin.add("statictext", undefined, scriptName + " v" + scriptVersion);
             title.graphics.font = ScriptUI.newFont("Tahoma", "Bold", 15);
             aboutWin.add("statictext", undefined, "Created by Graph Dev");
+            var btnGuide = aboutWin.add("button", undefined, "User Guide");
+            btnGuide.helpTip = GUIDE_URL;
+            btnGuide.onClick = openGuidePage;
             var btnHelp = aboutWin.add("button", undefined, "Report a Bug / Get Help");
             btnHelp.helpTip = ISSUES_URL;
             btnHelp.onClick = openIssuesPage;

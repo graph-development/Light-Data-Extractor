@@ -23,6 +23,7 @@ from bpy.types import (
 )
 from bpy_extras.io_utils import ImportHelper
 
+GUIDE_URL = "https://github.com/graph-development/Light-Data-Extractor/blob/main/docs/User%20Guide%20-%20After%20Effects.pdf"
 ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues"
 
 
@@ -734,6 +735,7 @@ class LDE_PT_MainPanel(Panel):
         col_opts.prop(settings, "update_existing")
         col_opts.prop(settings, "colors_are_srgb")
 
+        layout.operator("wm.url_open", text="User Guide", icon='HELP').url = GUIDE_URL
         layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
 
 

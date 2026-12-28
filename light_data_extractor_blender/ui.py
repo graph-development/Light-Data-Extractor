@@ -12,6 +12,7 @@ from . import core
 from . import gt_updates
 # </gt_updates>
 
+GUIDE_URL = "https://github.com/graph-development/Light-Data-Extractor/blob/main/docs/User%20Guide%20-%20Blender.pdf"
 ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues"
 
 
@@ -134,6 +135,7 @@ class LDEB_PT_main(_LDEBPanel, Panel):
         elif samples:
             box.label(text="Lights are baked.", icon='CHECKMARK')
 
+        layout.operator("wm.url_open", text="User Guide", icon='HELP').url = GUIDE_URL
         layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
 
 

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "light_data_extractor_blender"
-version = "1.0.2"
+version = "1.0.3"
 name = "Light Data Extractor for Blender"
 tagline = "Lights that take their color and brightness from your footage"
 maintainer = "Graph Dev"
