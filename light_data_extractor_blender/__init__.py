@@ -8,7 +8,7 @@
 import bpy
 from bpy.app.handlers import persistent
 
-from . import core, operators, props, ui
+from . import core, operators, props, title_buttons, ui
 # <gt_updates> The build removes these blocks for extensions.blender.org, which updates add-ons itself.
 from . import gt_updates
 # </gt_updates>
@@ -70,5 +70,6 @@ def unregister():
         if func in handlers:
             handlers.remove(func)
     ui.unregister()
+    title_buttons.unregister()
     operators.unregister()
     props.unregister()

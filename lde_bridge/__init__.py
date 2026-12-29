@@ -1,6 +1,6 @@
 # ======================================================================
 # LDE Bridge — brings Light Data Extractor exports from After Effects into Blender
-# Version : 1.0.2
+# Version : 1.0.4
 # Author  : Graph Dev
 # Bug reports and help: https://github.com/graph-development/Light-Data-Extractor/issues
 # ======================================================================
@@ -22,6 +22,8 @@ from bpy.types import (
     PropertyGroup,
 )
 from bpy_extras.io_utils import ImportHelper
+
+from . import title_buttons
 
 GUIDE_URL = "https://github.com/graph-development/Light-Data-Extractor/blob/main/docs/User%20Guide%20-%20After%20Effects.pdf"
 ISSUES_URL = "https://github.com/graph-development/Light-Data-Extractor/issues"
@@ -707,6 +709,9 @@ class LDE_PT_MainPanel(Panel):
     bl_region_type = 'UI'
     bl_category = "LDE Bridge"
 
+    def draw_header_preset(self, context):
+        title_buttons.draw(self.layout.row(align=True), ISSUES_URL, GUIDE_URL)
+
     def draw(self, context):
         layout = self.layout
         settings = context.scene.lde_settings
@@ -734,9 +739,6 @@ class LDE_PT_MainPanel(Panel):
         col_opts.prop(settings, "create_comp_guide")
         col_opts.prop(settings, "update_existing")
         col_opts.prop(settings, "colors_are_srgb")
-
-        layout.operator("wm.url_open", text="User Guide", icon='HELP').url = GUIDE_URL
-        layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
 
 
 class LDE_PT_AdvancedPanel(Panel):
@@ -777,6 +779,7 @@ def register():
 
 
 def unregister():
+    title_buttons.unregister()
     bpy.types.TOPBAR_MT_file_import.remove(menu_func_import)
     del bpy.types.Scene.lde_settings
     for cls in reversed(classes):

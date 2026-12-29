@@ -7,7 +7,7 @@ import os
 import bpy
 from bpy.types import Panel
 
-from . import core
+from . import core, title_buttons
 # <gt_updates>
 from . import gt_updates
 # </gt_updates>
@@ -35,6 +35,9 @@ def _footage_summary(settings):
 class LDEB_PT_main(_LDEBPanel, Panel):
     bl_label = "Light Data Extractor"
     bl_idname = "LDEB_PT_main"
+
+    def draw_header_preset(self, context):
+        title_buttons.draw(self.layout.row(align=True), ISSUES_URL, GUIDE_URL)
 
     def draw(self, context):
         layout = self.layout
@@ -134,9 +137,6 @@ class LDEB_PT_main(_LDEBPanel, Panel):
             box.label(text="Previewing. Bake to save keyframes.", icon='HIDE_OFF')
         elif samples:
             box.label(text="Lights are baked.", icon='CHECKMARK')
-
-        layout.operator("wm.url_open", text="User Guide", icon='HELP').url = GUIDE_URL
-        layout.operator("wm.url_open", text="Report a Bug / Get Help", icon='URL').url = ISSUES_URL
 
 
 class LDEB_PT_advanced(_LDEBPanel, Panel):

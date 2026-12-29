@@ -50,8 +50,8 @@ Go to the [latest release](https://github.com/graph-development/Light-Data-Extra
 
 | File | What it is |
 |---|---|
-| `Light-Data-Extractor-for-Blender-1.0.3.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
-| `Light-Data-Extractor-for-After-Effects-v1.0.3.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
+| `Light-Data-Extractor-for-Blender-1.0.4.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
+| `Light-Data-Extractor-for-After-Effects-v1.0.4.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
 | `…-User-Guide.pdf` | Each product's user guide |
 
 > **Note:** GitHub also adds "Source code (zip)" and "Source code (tar.gz)" to every release. Those won't install. Download the files listed above.
